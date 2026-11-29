@@ -59,8 +59,7 @@ npm run measure
 ├── data/
 │   └── context.txt           # Bộ dữ liệu system prompt lớn (~1.000 tokens)
 ├── results/                  # Chứa toàn bộ các file log JSON đo lường thực tế
-├── scripts/
-│   └── colab_server_guide.md # Hướng dẫn thiết lập vLLM / Unsloth trên Google Colab
+├── huongdan.md               # Hướng dẫn thiết lập vLLM / Unsloth trên Google Colab
 ├── src/
 │   └── measure.js            # Script đo lường tự động (5 runs, tính median, spread)
 ├── package.json              # Khai báo cấu hình lệnh chạy và dependencies

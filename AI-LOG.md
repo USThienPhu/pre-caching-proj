@@ -1,7 +1,7 @@
 # AI Collaboration & Audit Log (AI-LOG.md)
 
 * **Course**: CSC13114 - Advanced Web Application Development (CQ2023/3)
-* **Team**: StudentID1, StudentID2, StudentID3
+* **Team**: 23120319 (Trương Thành Phát), 23120327 (Thái Thiên Phú), 23120380 (Huỳnh Lê Minh Triết)
 * **AI Tool Utilized**: Antigravity (Powered by Google Gemini 3.8 Flash)
 
 ---
