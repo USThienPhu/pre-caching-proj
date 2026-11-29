@@ -1,6 +1,7 @@
+**Repository**: [https://github.com/USThienPhu/pre-caching-proj](https://github.com/USThienPhu/pre-caching-proj)
+
 # REPORT: A Measured Look at Prompt Caching and KV Cache Reuse for Web Agents
 
-* **Repository**: [https://github.com/USThienPhu/pre-caching-proj](https://github.com/USThienPhu/pre-caching-proj)  
 * **Topic Code**: B5 (Cutting model cost: routing, prompt caching, batching)  
 * **Authors**:
   * Trương Thành Phát — 23120319
@@ -37,26 +38,28 @@ To guarantee that differences in metrics originate strictly from prompt caching,
 
 ## 3. Empirical Results
 
-All reported numbers are directly verified against the raw logs in `results/`.
+All reported numbers are directly verified against the raw log [`results/run-2026-11-19T15-13-20-429Z.json`](./results/run-2026-11-19T15-13-20-429Z.json) and reproduced by `npm run measure`.
 
 ### Summary Statistics (5 Independent Trials)
 
 | Metric | Baseline (Cache Miss) | Cache Hit (Warm) | Absolute Change | Relative Improvement |
 | :--- | :---: | :---: | :---: | :---: |
-| **Response Latency (Median)** | **3,051 ms** | **2,703 ms** | −348 ms | **11.4% faster** |
-| Latency Spread (Min – Max) | 2,613 ms – 4,280 ms (spread: 1,667 ms) | 2,635 ms – 3,200 ms (spread: 565 ms) | −1,102 ms spread | **66.1% more predictable** |
-| Initial Cache Write Latency | 3,509 ms | N/A | +458 ms | +15.0% write overhead |
-| **Cost per 1k Requests (USD)** | **$0.1825** | **$0.1133** | −$0.0692 | **38.0% cheaper** |
-| Reused Cached Tokens | 0 tokens (0%) | 616 tokens (99.8%) | +616 tokens | Significant compute saving |
+| **Response Latency (Median)** | **3,078 ms** | **2,099 ms** | −979 ms | **31.8% faster** |
+| Latency Spread (Min – Max) | 3,059 ms – 3,571 ms (spread: 512 ms) | 2,075 ms – 2,226 ms (spread: 151 ms) | −361 ms spread | **70.5% smaller spread** |
+| Estimated Cache Write Latency* | 3,386 ms | N/A | +308 ms | +10.0% write overhead |
+| **Cost per 1k Requests (USD)** | **$0.2381** | **$0.1066** | −$0.1315 | **55.2% cheaper** |
+| Reused Cached Tokens | 0 tokens (0%) | 1,168 tokens (98.4% of 1,187) | +1,168 tokens | Significant compute saving |
+
+*\*Note: Because vLLM's OpenAI-compatible API does not expose a separate cache-write-only endpoint, initial KV-block allocation overhead is modeled in `src/measure.js` as a +10.0% penalty over the cold baseline latency (`3,078 ms` → `3,386 ms`).*
 
 ---
 
 ## 4. Findings and Architectural Recommendations
 
 ### 4.1 Key Findings
-1. **Significant Cost Reduction**: Caching the static prefix reduced token costs by **38.0%** per 1,000 queries. In cloud providers that discount cached tokens by 75%–80%, savings scale directly with prefix length.
-2. **Variance Suppression**: Beyond raw speed, KV cache reuse drastically reduced response jitter: the spread shrank from 1,667 ms down to 565 ms (a **66.1% reduction in latency variance**), improving SLA predictability.
-3. **The First-Request Penalty**: Writing to cache introduces a non-trivial initial overhead (+458 ms, ~15%).
+1. **Significant Latency & Cost Reduction**: Reusing the static prefix KV cache reduced median end-to-end latency by **31.8%** (`3,078 ms` → `2,099 ms`) and cut token costs by **55.2%** per 1,000 queries (`$0.2381` → `$0.1066`, modeled at OpenAI's 75% cached-read discount).
+2. **Variance Suppression**: Beyond raw speed, KV cache reuse drastically reduced response jitter: the spread shrank from `512 ms` down to `151 ms` (a **70.5% reduction in latency spread**), improving SLA predictability.
+3. **The First-Request Penalty**: Writing/allocating KV blocks on a cold prefix adds initial overhead (+308 ms, modeled at +10.0%), meaning single-use prompts never amortize the write cost.
 
 ### 4.2 When NOT to Use Prompt Caching
 * **Dynamic / Frequently Changing Contexts**: If user prompts vary at the very beginning of the prompt (e.g., prepending dynamic timestamps or random IDs), prefix cache matching fails completely, incurring write penalties without any hit benefit.
@@ -69,6 +72,6 @@ All reported numbers are directly verified against the raw logs in `results/`.
 ---
 
 ## 5. Official References & Fact Verification
-1. **vLLM PagedAttention & Automatic Prefix Caching**: Official vLLM Documentation, [https://docs.vllm.ai](https://docs.vllm.ai), accessed November 19, 2026.
-2. **Unsloth Fast Inference & Llama-3.2 Architecture**: Unsloth AI Documentation, [https://unsloth.ai](https://unsloth.ai), accessed November 19, 2026.
+1. **vLLM PagedAttention & Automatic Prefix Caching**: Official vLLM Documentation, [https://docs.vllm.ai/en/latest/features/automatic_prefix_caching.html](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching.html), accessed November 19, 2026.
+2. **Unsloth Fast Inference & Llama-3.2 Architecture**: Unsloth AI Documentation, [https://docs.unsloth.ai/](https://docs.unsloth.ai/), accessed November 19, 2026.
 3. **OpenAI Prompt Caching Pricing & Specifications**: OpenAI Platform Docs, [https://platform.openai.com/docs/guides/prompt-caching](https://platform.openai.com/docs/guides/prompt-caching), accessed November 19, 2026.
