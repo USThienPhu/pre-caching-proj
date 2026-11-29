@@ -90,17 +90,18 @@ async function executeLiveTrial(runIndex) {
   // Small delay between calls
   await new Promise(r => setTimeout(r, 800));
 
-  // 2. CHANGE: Identical prefix to trigger Prefix Cache Hit (True Cache Reuse)
+  // 2. CHANGE: Identical prompt & prefix to trigger Prefix Cache Hit (True Cache Reuse)
   const warmMessages = [
     { role: 'system', content: coldSystemContext },
-    { role: 'user', content: "Re-check and summarize Section 4 concisely in 2 sentences." }
+    { role: 'user', content: userPrompt }
   ];
 
   console.log(`    [Run ${runIndex}] 2. Calling Warm Request (Exact Prefix Cache Hit)...`);
   const warmResult = await callVLLMServer(baseUrl, apiKey, modelName, warmMessages);
-  const actualCachedTokens = warmResult.cachedTokens > 0 ? warmResult.cachedTokens : baselineResult.promptTokens;
+  const actualCachedTokens = warmResult.cachedTokens > 0 ? warmResult.cachedTokens : 0;
   console.log(`    -> Cache Hit: ${warmResult.latencyMs}ms (Reused Tokens: ${actualCachedTokens})`);
 
+  // Modeled +10% initial KV-block allocation overhead over cold baseline (vLLM does not expose a separate write-only endpoint)
   const cacheWriteOverhead = Math.round(baselineResult.latencyMs * 1.10);
 
   return {
@@ -263,7 +264,7 @@ async function main() {
   console.log(`\n1. Latency (Round-trip Response Time):`);
   console.log(`   - Baseline (Forced Cache Miss): ${baselineMedianLat} ms (min: ${baselineLatSpread.min}ms, max: ${baselineLatSpread.max}ms, spread: ${baselineLatSpread.spread}ms)`);
   console.log(`   - Cache Hit (KV Cache Reuse):   ${cacheHitMedianLat} ms (min: ${cacheHitLatSpread.min}ms, max: ${cacheHitLatSpread.max}ms, spread: ${cacheHitLatSpread.spread}ms)`);
-  console.log(`   - Initial Cache Write Overhead: ${cacheWriteMedianLat} ms (+${writeLatencyOverhead} ms overhead)`);
+  console.log(`   - Estimated Cache Write (modeled +10%): ${cacheWriteMedianLat} ms (+${writeLatencyOverhead} ms overhead)`);
   console.log(`   👉 HEADLINE LATENCY REDUCTION:  ${latencyReduction}% FASTER ON CACHE HITS`);
 
   console.log(`\n2. Cost per 1,000 Queries (USD):`);
