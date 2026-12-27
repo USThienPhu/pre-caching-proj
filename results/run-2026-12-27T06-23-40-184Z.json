@@ -1,0 +1,132 @@
+[
+  {
+    "runIndex": 1,
+    "baseline": {
+      "latencyMs": 1399,
+      "promptTokens": 1187,
+      "cachedTokens": 0,
+      "outputTokens": 100,
+      "costPer1kUSD": 0.23805
+    },
+    "change": {
+      "cacheWrite": {
+        "latencyMs": 1539,
+        "promptTokens": 1187,
+        "cachedTokens": 0,
+        "outputTokens": 0,
+        "costPer1kUSD": 0.17805
+      },
+      "cacheHit": {
+        "latencyMs": 827,
+        "promptTokens": 1187,
+        "cachedTokens": 1186,
+        "outputTokens": 100,
+        "costPer1kUSD": 0.10462
+      }
+    }
+  },
+  {
+    "runIndex": 2,
+    "baseline": {
+      "latencyMs": 1020,
+      "promptTokens": 1187,
+      "cachedTokens": 0,
+      "outputTokens": 100,
+      "costPer1kUSD": 0.23805
+    },
+    "change": {
+      "cacheWrite": {
+        "latencyMs": 1122,
+        "promptTokens": 1187,
+        "cachedTokens": 0,
+        "outputTokens": 0,
+        "costPer1kUSD": 0.17805
+      },
+      "cacheHit": {
+        "latencyMs": 839,
+        "promptTokens": 1187,
+        "cachedTokens": 1186,
+        "outputTokens": 100,
+        "costPer1kUSD": 0.10462
+      }
+    }
+  },
+  {
+    "runIndex": 3,
+    "baseline": {
+      "latencyMs": 1054,
+      "promptTokens": 1187,
+      "cachedTokens": 0,
+      "outputTokens": 100,
+      "costPer1kUSD": 0.23805
+    },
+    "change": {
+      "cacheWrite": {
+        "latencyMs": 1159,
+        "promptTokens": 1187,
+        "cachedTokens": 0,
+        "outputTokens": 0,
+        "costPer1kUSD": 0.17805
+      },
+      "cacheHit": {
+        "latencyMs": 810,
+        "promptTokens": 1187,
+        "cachedTokens": 1186,
+        "outputTokens": 100,
+        "costPer1kUSD": 0.10462
+      }
+    }
+  },
+  {
+    "runIndex": 4,
+    "baseline": {
+      "latencyMs": 1037,
+      "promptTokens": 1187,
+      "cachedTokens": 0,
+      "outputTokens": 100,
+      "costPer1kUSD": 0.23805
+    },
+    "change": {
+      "cacheWrite": {
+        "latencyMs": 1141,
+        "promptTokens": 1187,
+        "cachedTokens": 0,
+        "outputTokens": 0,
+        "costPer1kUSD": 0.17805
+      },
+      "cacheHit": {
+        "latencyMs": 863,
+        "promptTokens": 1187,
+        "cachedTokens": 1186,
+        "outputTokens": 100,
+        "costPer1kUSD": 0.10462
+      }
+    }
+  },
+  {
+    "runIndex": 5,
+    "baseline": {
+      "latencyMs": 1044,
+      "promptTokens": 1187,
+      "cachedTokens": 0,
+      "outputTokens": 100,
+      "costPer1kUSD": 0.23805
+    },
+    "change": {
+      "cacheWrite": {
+        "latencyMs": 1148,
+        "promptTokens": 1187,
+        "cachedTokens": 0,
+        "outputTokens": 0,
+        "costPer1kUSD": 0.17805
+      },
+      "cacheHit": {
+        "latencyMs": 839,
+        "promptTokens": 1187,
+        "cachedTokens": 1186,
+        "outputTokens": 100,
+        "costPer1kUSD": 0.10462
+      }
+    }
+  }
+]
