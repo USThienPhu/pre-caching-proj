@@ -34,7 +34,7 @@ Sau khi chạy một lúc, ở ô output cuối cùng của Colab sẽ hiển th
 
 1. **Tải Model**:
    * Trong giao diện Unsloth Studio, nhấn **New chat**.
-   * Chọn model bạn muốn chạy (ví dụ: `unsloth/Llama-3.2-3B-Instruct`) và đợi vài phút để hệ thống tải trọng số model vào VRAM GPU.
+   * Chọn model bạn muốn chạy (ví dụ: `unsloth/gemma-4-E2B-it-GGUF:UD-Q4_K_XL`) và đợi vài phút để hệ thống tải trọng số model vào VRAM GPU.
 
 2. **Lấy API Key & URL**:
    * Vào mục **Cài đặt** (Settings).
@@ -55,7 +55,7 @@ Mở dự án trên máy tính của bạn, mở file `.env` (hoặc tạo mới
 COLAB_VLLM_BASE_URL=https://strips-more-integrate-skins.trycloudflare.com/v1
 
 # Tên model bạn đã tải trong Unsloth Studio
-COLAB_MODEL_NAME=unsloth/Llama-3.2-3B-Instruct
+COLAB_MODEL_NAME=unsloth/gemma-4-E2B-it-GGUF:UD-Q4_K_XL
 
 # API Key vừa tạo (hoặc để EMPTY nếu không bắt buộc)
 COLAB_API_KEY=your_unsloth_api_key_here

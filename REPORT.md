@@ -7,7 +7,7 @@
   * Trương Thành Phát — 23120319
   * Thái Thiên Phú — 23120327
   * Huỳnh Lê Minh Triết — 23120380
-* **Date**: November 2026  
+* **Date**: December 2026  
 
 ---
 
@@ -72,6 +72,6 @@ All reported numbers are directly verified against the raw log [`results/run-202
 ---
 
 ## 5. Official References & Fact Verification
-1. **vLLM PagedAttention & Automatic Prefix Caching**: Official vLLM Documentation, [https://docs.vllm.ai/en/latest/features/automatic_prefix_caching.html](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching.html), accessed November 19, 2026.
-2. **Unsloth Fast Inference & Llama-3.2 Architecture**: Unsloth AI Documentation, [https://docs.unsloth.ai/](https://docs.unsloth.ai/), accessed November 19, 2026.
-3. **OpenAI Prompt Caching Pricing & Specifications**: OpenAI Platform Docs, [https://platform.openai.com/docs/guides/prompt-caching](https://platform.openai.com/docs/guides/prompt-caching), accessed November 19, 2026.
+1. **vLLM PagedAttention & Automatic Prefix Caching**: Official vLLM Documentation, [https://docs.vllm.ai/en/latest/features/automatic_prefix_caching.html](https://docs.vllm.ai/en/latest/features/automatic_prefix_caching.html), accessed December 27, 2026.
+2. **Unsloth Fast Inference & Gemma 4 (`unsloth/gemma-4-E2B-it-GGUF:UD-Q4_K_XL`)**: Unsloth AI Documentation, [https://docs.unsloth.ai/](https://docs.unsloth.ai/), accessed December 27, 2026.
+3. **OpenAI Prompt Caching Pricing & Specifications**: OpenAI Platform Docs, [https://platform.openai.com/docs/guides/prompt-caching](https://platform.openai.com/docs/guides/prompt-caching), accessed December 27, 2026.

@@ -45,7 +45,7 @@ npm run measure
 * Nếu muốn đo lường trực tiếp với server GPU thực tế (chạy vLLM / Unsloth), bạn chỉ cần tạo file `.env` (dựa trên `.env.example`) và điền thông tin vào đúng các vị trí:
   ```env
   COLAB_VLLM_BASE_URL=https://your-tunnel-url.trycloudflare.com/v1   # URL tunnel từ máy ảo Colab
-  COLAB_MODEL_NAME=unsloth/Llama-3.2-3B-Instruct                   # Tên model đang load
+  COLAB_MODEL_NAME=unsloth/gemma-4-E2B-it-GGUF:UD-Q4_K_XL     # Tên model đang load
   COLAB_API_KEY=EMPTY                                               # API key (mặc định để EMPTY)
   ```
 * Khi có đầy đủ cấu hình trên, lệnh `npm run measure` sẽ **bắt buộc chạy thật 100%** qua kết nối mạng, gửi prompt lên GPU để đo đạc và tự động xuất file log mới vào thư mục `results/`.
@@ -59,7 +59,7 @@ npm run measure
 ├── data/
 │   └── context.txt           # Bộ dữ liệu system prompt lớn (~1.000 tokens)
 ├── results/                  # Chứa toàn bộ các file log JSON đo lường thực tế
-├── huongdan.md               # Hướng dẫn thiết lập vLLM / Unsloth trên Google Colab
+├── huongdangooglecolab.md    # Hướng dẫn thiết lập Unsloth Studio trên Google Colab
 ├── src/
 │   └── measure.js            # Script đo lường tự động (5 runs, tính median, spread)
 ├── package.json              # Khai báo cấu hình lệnh chạy và dependencies

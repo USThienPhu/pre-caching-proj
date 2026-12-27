@@ -71,7 +71,7 @@ async function callVLLMServer(baseUrl, apiKey, modelName, messages) {
 async function executeLiveTrial(runIndex) {
   const baseUrl = process.env.COLAB_VLLM_BASE_URL;
   const apiKey = process.env.COLAB_API_KEY || 'EMPTY';
-  const modelName = process.env.COLAB_MODEL_NAME || 'unsloth/Llama-3.2-3B-Instruct';
+  const modelName = process.env.COLAB_MODEL_NAME || 'unsloth/gemma-4-E2B-it-GGUF:UD-Q4_K_XL';
 
   const longContext = fs.readFileSync(CONTEXT_FILE, 'utf-8');
   const userPrompt = "Summarize Section 4 regarding Resource Quotas in 2 sentences.";
